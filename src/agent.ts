@@ -7,7 +7,7 @@ import { complete } from "./llm.js";
 import { createVueHelloWorldApp } from "./skills/createVueHelloWorldApp.js";
 import type { ReActStep, ToolResult } from "./types.js";
 
-const SYSTEM_PROMPT = `You are a minimal coding agent using ReAct.
+const SYSTEM_PROMPT = `You are a coding agent using ReAct.
 Return ONLY valid JSON with this shape:
 {
   "thought": "short reasoning",

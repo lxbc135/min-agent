@@ -6,6 +6,13 @@ async function writeText(filePath: string, content: string): Promise<void> {
   await writeFile(filePath, content, "utf8");
 }
 
+/**
+ * Built-in tool to create a minimal Vue 3 + Vite app with a button that shows "Hello, World!" when clicked.
+ * It is faster than letting LLM figure it out from scratch.
+ *
+ * @param baseDir where to create app
+ * @returns a message indicating the location of the created app
+ */
 export async function createVueHelloWorldApp(baseDir: string): Promise<string> {
   const appDir = path.resolve(baseDir);
 

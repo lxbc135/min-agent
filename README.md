@@ -4,7 +4,7 @@ This project is a minimal coding agent with a ReAct loop.
 
 - Default LLM: `anthropic/claude-sonnet-4.5` on OpenRouter
 - Optional provider: OpenAI API
-- Built-in skill: creates a Vue + TypeScript + Vite + Yarn app with a button that reveals `Hello, World!`
+- Built-in tool: creates a Vue + TypeScript + Vite + Yarn app with a button that reveals `Hello, World!`
 
 ## Install
 
