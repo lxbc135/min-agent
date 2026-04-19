@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import path from "node:path";
 import process from "node:process";
 import readline from "node:readline/promises";
@@ -31,12 +33,16 @@ async function runRepl(workspaceRoot: string): Promise<void> {
   });
 
   printBanner(workspaceRoot);
+  rl.setPrompt("you> ");
 
   try {
-    while (true) {
-      const input = (await rl.question("you> ")).trim();
+    rl.prompt();
+
+    for await (const line of rl) {
+      const input = line.trim();
 
       if (!input) {
+        rl.prompt();
         continue;
       }
 
@@ -53,6 +59,7 @@ async function runRepl(workspaceRoot: string): Promise<void> {
           '  Create a Vue app in ./generated/hello-vue with a button that shows Hello, World!\n',
         );
         process.stdout.write("\n");
+        rl.prompt();
         continue;
       }
 
@@ -65,6 +72,8 @@ async function runRepl(workspaceRoot: string): Promise<void> {
           `agent> error: ${error instanceof Error ? error.message : String(error)}\n\n`,
         );
       }
+
+      rl.prompt();
     }
   } finally {
     rl.close();
